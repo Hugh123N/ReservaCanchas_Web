@@ -18,7 +18,7 @@ import { BaseComponent } from '@base/components/base-component/base.component';
 import { Observable, Subject, takeUntil, tap } from 'rxjs';
 import { LayoutModule } from '@angular/cdk/layout';
 import { ClienteService } from '../../services/cliente.service';
-import { CreateUserModel } from '../../models/create-user.model';
+import { CreateClienteRegistroModel } from '../../models/create-cliente-registro.model';
 import { OAuthHandlerService } from '../../services/oauth-handler.service';
 import { OAuthProvider } from '../../services/oauth';
 import { AuthVisualPanelComponent } from '../../components/auth-visual-panel/auth-visual-panel.component';
@@ -114,7 +114,8 @@ export class RegisterComponent extends BaseComponent implements OnInit, OnDestro
     }
 
     this.clearMessages();
-    const registerData: CreateUserModel = {
+    const registerData: CreateClienteRegistroModel = {
+      ...new CreateClienteRegistroModel(),
       username: this.registerForm.value.email.trim().toLowerCase(),
       firstName: this.registerForm.value.firstName.trim(),
       lastName: this.registerForm.value.lastName.trim(),

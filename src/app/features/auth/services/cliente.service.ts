@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { BaseService } from '@base/services/base.service';
 import { ResponseDto } from '@base/models/api/response.dto';
-import { CreateUserModel } from '../models/create-user.model';
+import { CreateClienteRegistroModel } from '../models/create-cliente-registro.model';
 import { GetClienteModel } from '../models/get-cliente.model';
 import { UpdateClienteModel } from '../models/update-cliente.model';
 
@@ -13,8 +13,12 @@ export class ClienteService extends BaseService {
     super(http, '/Cliente');
   }
 
-  create(body: CreateUserModel): Observable<ResponseDto<GetClienteModel>> {
-    return this.postRequest<CreateUserModel, ResponseDto<GetClienteModel>>('', body);
+  create(body: CreateClienteRegistroModel): Observable<ResponseDto<GetClienteModel>> {
+    return this.postRequest<CreateClienteRegistroModel, ResponseDto<GetClienteModel>>('', body);
+  }
+
+  get(idCliente: number): Observable<ResponseDto<GetClienteModel>> {
+    return this.getRequest<ResponseDto<GetClienteModel>>(`/${idCliente}`);
   }
 
   update(body: UpdateClienteModel): Observable<ResponseDto<GetClienteModel>> {

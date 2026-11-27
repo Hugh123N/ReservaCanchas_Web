@@ -11,7 +11,7 @@ import { UsersService } from 'app/features/auth/services/users.service';
 import { ClienteService } from 'app/features/auth/services/cliente.service';
 import { GetUserModel } from 'app/features/auth/models/get-user.model';
 import { UpdateClienteModel } from 'app/features/auth/models/update-cliente.model';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, switchMap, takeUntil, throwError } from 'rxjs';
 import { TypedFormGroup } from '@shared/types/types-form';
 import { UserProfileFormModel } from '../../models/user-profile-form.model';
 import { UserProfileFormMapper } from '../../mappers/user-profile-form.mapper';
@@ -103,8 +103,16 @@ export class PerfilComponent extends BaseComponent implements OnInit {
     updateDto.telefono = this.form.controls.phoneNumber.value || '';
     updateDto.imagen = this.imagePreview || '';
 
-    const sub = this.clienteService.update(updateDto)
-      .pipe(takeUntil(this.unsubscribe))
+    const sub = this.clienteService.get(updateDto.idCliente)
+      .pipe(
+        switchMap(response => {
+          if (!response.isValid || !response.data) return throwError(() => response);
+          updateDto.tipoDoc = response.data.tipoDoc;
+          updateDto.nroDoc = response.data.nroDoc;
+          return this.clienteService.update(updateDto);
+        }),
+        takeUntil(this.unsubscribe)
+      )
       .subscribe({
         next: (response) => {
           if (response.isValid) {
