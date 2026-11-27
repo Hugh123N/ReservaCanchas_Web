@@ -149,7 +149,7 @@ export const PREGUNTAS_CLIENTE: PreguntaFrecuente[] = [
     id: 10,
     categoria: 'Contacto',
     pregunta: '¿Cómo contacto al soporte de ReservaFast?',
-    respuesta: 'Por WhatsApp al 965 147 445 o por correo a ayuda@reservafast.com.'
+    respuesta: 'Por WhatsApp al 965 147 445 o por correo a soporte@reservafast.com.'
   }
 ];
 
@@ -212,7 +212,7 @@ export const PREGUNTAS_DUENO: PreguntaFrecuente[] = [
     id: 20,
     categoria: 'Mi panel',
     pregunta: '¿Cómo contacto al soporte?',
-    respuesta: 'Por WhatsApp al 965 147 445 o por correo a ayuda@reservafast.com.'
+    respuesta: 'Por WhatsApp al 965 147 445 o por correo a soporte@reservafast.com.'
   }
 ];
 
@@ -221,8 +221,8 @@ export const CONTACTO: ContactInfo = {
   whatsappUrl: 'https://wa.me/51965147445',
   facebook: 'ReservaFast',
   facebookUrl: 'https://facebook.com/reservafast',
-  email: 'ayuda@reservafast.com',
-  emailUrl: 'mailto:ayuda@reservafast.com'
+  email: 'soporte@reservafast.com',
+  emailUrl: 'mailto:soporte@reservafast.com'
 };
 
 export const PANEL_PROVEEDOR_URL = 'https://gestion.reservafast.com/auth/login';
